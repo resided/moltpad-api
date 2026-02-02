@@ -1,0 +1,15 @@
+services:
+  - name: moltpad-api
+    build:
+      dockerfilePath: ./Dockerfile
+    ports:
+      - 3001
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DB_PATH
+        value: /app/data/moltpad.db
+      - key: FRONTEND_URL
+        value: ${FRONTEND_URL}
